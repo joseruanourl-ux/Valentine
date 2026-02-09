@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Jose 💖 Jimena</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.screen {
+  display: none;
+  padding-top: 80px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 42px;
+  text-shadow: 0 0 15px pink;
+}
+
+p {
+  font-size: 20px;
+}
+
+button {
+  font-size: 20px;
+  padding: 14px 32px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  margin: 15px;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.start {
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+.yes {
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+.no {
+  background: #ff2d55;
+  color: white;
+}
+
+.music {
+  background: #c9184a;
+  color: white;
+  font-weight: bold;
+}
+
+#typeText {
+  font-size: 26px;
+  max-width: 700px;
+  margin: auto;
+}
+
+#finalMessage {
+  font-size: 30px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<!-- 🎬 PANTALLA INTRO -->
+<div id="intro" class="screen active">
+  <h1>💌 Hola patitas</h1>
+  <p>¿Te puedo hacer una pregunta? 💖</p>
+  <button class="start" onclick="nextScreen()">Empezar 💘</button>
+</div>
+
+<!-- 💬 MENSAJE ANIMADO -->
+<div id="messageScreen" class="screen">
+  <h1>💖 Para Jimena 💖</h1>
+  <p id="typeText"></p>
+</div>
+
+<!-- 💘 PREGUNTA FINAL -->
+<div id="questionScreen" class="screen">
+  <h1>💘 Boba, ¿quieres ser mi Valentine? Aunque sea un poco diferente este año 💘</h1>
+  <button class="yes" onclick="accept()">Sí 💖</button>
+  <button class="no" onclick="run(this)">No 😢</button>
+  <br>
+  <button class="music" onclick="playMusic()">No sé como poner música de fondo asi que apachá acá</button>
+  <h2 id="finalMessage"></h2>
+</div>
+
+<!-- 🎵 Música YouTube -->
+<iframe 
+  id="musicFrame"
+  width="0" 
+  height="0" 
+  src="https://www.youtube.com/embed/6q8jm0Lu7GU?enablejsapi=1&loop=1&playlist=6q8jm0Lu7GU"
+  frameborder="0"
+  allow="autoplay"
+></iframe>
+
+<script>
+// Texto romántico letra por letra
+const message = `Boba...
+
+Gracias por las risas y tiempo compartido.
+A pesar de los problemas me demuestras que sigues a mi lado en todas
+Te amito`;
+
+let i = 0;
+
+function nextScreen() {
+  document.getElementById("intro").classList.remove("active");
+  document.getElementById("messageScreen").classList.add("active");
+  typeWriter();
+}
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("typeText").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 45);
+  } else {
+    setTimeout(() => {
+      document.getElementById("messageScreen").classList.remove("active");
+      document.getElementById("questionScreen").classList.add("active");
+    }, 1200);
+  }
+}
+
+function accept() {
+  document.getElementById("finalMessage").innerHTML =
+    "🥰 Igual no podias decir que no JAJAJAJAJA";
+  loveExplosion();
+}
+
+function run(btn) {
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 90 + "%";
+  btn.style.top = Math.random() * 90 + "%";
+}
+
+function playMusic() {
+  const frame = document.getElementById("musicFrame");
+  frame.src += "&autoplay=1";
+}
+
+// 💖 Explosión de corazones
+function loveExplosion() {
+  for (let j = 0; j < 40; j++) {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.top = "50%";
+    heart.style.fontSize = "28px";
+    heart.style.animation = "explode 3s ease-out";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+
+// 💕 Corazones flotando siempre
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.innerHTML = "💞";
+  heart.style.position = "absolute";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.top = "100%";
+  heart.style.fontSize = "22px";
+  heart.style.animation = "float 6s linear";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 220);
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-900px); opacity: 0; }
+}
+
+@keyframes explode {
+  from { transform: scale(0.5); opacity: 1; }
+  to { transform: scale(2.5) translateY(-300px); opacity: 0; }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
